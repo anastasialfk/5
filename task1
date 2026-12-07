@@ -1,0 +1,31 @@
+# Лабораторная работа №5. Задание 1. Вариант 10
+import re
+
+# открываем файл и читаем весь текст в одну строку
+file = open('task1-ru.txt', 'r', encoding='utf-8')
+text = file.read()
+file.close()
+
+# 1) Слова, после которых стоит точка.
+# [А-Яа-яЁё]+ - одно или несколько русских букв
+# (?=\.) - после слова должна стоять точка, но саму точку в результат не берем
+words = re.findall(r'\b[А-Яа-яЁёA-Za-z]+(?=\.)', text)
+
+# 2) Дробные числа (например 3.14 или 2,5).
+# \d+ - целая часть, [.,] - точка или запятая, \d+ - дробная часть
+numbers = re.findall(r'(?<![\d.,])\d+[.,]\d+(?!\d|[.,]\d)', text)
+
+print('Слова, после которых стоит точка:')
+print(words)
+print('Всего слов:', len(words))
+print()
+print('Дробные числа:')
+print(numbers)
+print('Всего чисел:', len(numbers))
+
+result = open('task1_result.txt', 'w', encoding='utf-8')
+result.write('Слова, после которых стоит точка (' + str(len(words)) + '):\n')
+result.write('\n'.join(words) + '\n\n')
+result.write('Дробные числа (' + str(len(numbers)) + '):\n')
+result.write('\n'.join(numbers) + '\n')
+result.close()
